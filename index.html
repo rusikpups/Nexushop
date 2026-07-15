@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEXUS Store</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+NEXUS<span>STORE</span>
+</div>
+
+<nav>
+
+<button onclick="openTab('stars')">⭐ Stars</button>
+<button onclick="openTab('numbers')">📱 Номера</button>
+<button onclick="openTab('premium')">💎 Premium</button>
+<button onclick="openTab('gifts')">🎁 Gifts</button>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>
+NEXUS
+<span>STORE</span>
+</h1>
+
+<p>
+Лучшие цены на Telegram Stars, Premium, Gifts и виртуальные номера.
+</p>
+
+</div>
+
+</section>
+
+<section class="shop">
+
+<!-- STARS -->
+
+<div class="category active" id="stars">
+
+<h2>⭐ Telegram Stars</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>100 ⭐</h3>
+<span>25 400 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card">
+<h3>250 ⭐</h3>
+<span>61 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card">
+<h3>500 ⭐</h3>
+<span>118 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card">
+<h3>1000 ⭐</h3>
+<span>236 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card">
+<h3>2500 ⭐</h3>
+<span>585 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card">
+<h3>5000 ⭐</h3>
+<span>1 165 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card">
+<h3>10000 ⭐</h3>
+<span>2 320 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+</div>
+
+</div>
+
+<!-- NUMBERS -->
+
+<div class="category" id="numbers">
+
+<h2>📱 Номера</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>🇺🇿 Узбекистан</h3>
+<p>+998</p>
+<span>40 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card">
+<h3>🇺🇸 Америка</h3>
+<p>+1</p>
+<span>40 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card">
+<h3>🇷🇺 Россия</h3>
+<p>+7</p>
+<span>40 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card">
+<h3>🇰🇿 Казахстан</h3>
+<p>+7</p>
+<span>40 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card">
+<h3>🇩🇪 Германия</h3>
+<p>+49</p>
+<span>40 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card hidden-country">
+<h3>🇬🇧 Великобритания</h3>
+<p>+44</p>
+<span>40 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card hidden-country">
+<h3>🇫🇷 Франция</h3>
+<p>+33</p>
+<span>40 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card hidden-country">
+<h3>🇮🇹 Италия</h3>
+<p>+39</p>
+<span>40 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card hidden-country">
+<h3>🇪🇸 Испания</h3>
+<p>+34</p>
+<span>40 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card hidden-country">
+<h3>🇨🇦 Канада</h3>
+<p>+1</p>
+<span>40 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+</div>
+
+<button class="show-btn" onclick="showCountries()">
+Показать все страны
+</button>
+
+</div>
+<!-- PREMIUM -->
+
+<div class="category" id="premium">
+
+<h2>💎 Telegram Premium</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>1 месяц</h3>
+<p>Telegram Premium СО ВХОДОМ НА АККАУНТ</p>
+<span>43 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card">
+<h3>3 месяца</h3>
+<p>Telegram Premium</p>
+<span>168 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card">
+<h3>6 месяцев</h3>
+<p>Telegram Premium</p>
+<span>230 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+<div class="card">
+<h3>12 месяцев</h3>
+<p>Telegram Premium</p>
+<span>410 000 сум</span>
+<a href="https://t.me/guxape">Купить</a>
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+<!-- GIFTS -->
+
+
+<!-- GIFTS -->
+
+<div class="category" id="gifts">
+<h2>🎁 Telegram Gifts</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="images/gift1.jpg" class="gift-image" alt="Gift 1">
+<h3>Gift #1</h3>
+<span>25 000 сум</span>
+<a href="https://t.me/guxape" target="_blank">Купить</a>
+</div>
+
+<div class="card">
+<img src="images/gift2.jpg" class="gift-image" alt="Gift 2">
+<h3>Gift #2</h3>
+<span>25 000 сум</span>
+<a href="https://t.me/guxape" target="_blank">Купить</a>
+</div>
+
+<div class="card">
+<img src="images/gift3.jpg" class="gift-image" alt="Gift 3">
+<h3>Gift #3</h3>
+<span>25 000 сум</span>
+<a href="https://t.me/guxape" target="_blank">Купить</a>
+</div>
+
+<div class="card">
+<img src="images/gift4.jpg" class="gift-image" alt="Gift 4">
+<h3>Gift #4</h3>
+<span>25 000 сум</span>
+<a href="https://t.me/guxape" target="_blank">Купить</a>
+</div>
+
+<div class="card">
+<img src="images/gift5.jpg" class="gift-image" alt="Gift 5">
+<h3>Gift #5</h3>
+<span>25 000 сум</span>
+<a href="https://t.me/guxape" target="_blank">Купить</a>
+</div>
+
+<div class="card">
+<img src="images/gift6.jpg" class="gift-image" alt="Gift 6">
+<h3>Gift #6</h3>
+<span>25 000 сум</span>
+<a href="https://t.me/guxape" target="_blank">Купить</a>
+</div>
+
+<div class="card">
+<img src="images/gift8.jpg" class="gift-image" alt="Love Gift">
+<h3>Love Gift</h3>
+<span>25 000 сум</span>
+<a href="https://t.me/guxape" target="_blank">Купить</a>
+</div>
+
+<div class="card">
+<img src="images/photo_5368366077127105229_x.jpg" class="gift-image" alt="Christmas Bear">
+<h3>Christmas Bear</h3>
+<span>25 000 сум</span>
+<a href="https://t.me/guxape" target="_blank">Купить</a>
+</div>
+
+</div>
+</section>
+
+<footer>
+
+<p>
+© 2026 NEXUS STORE
+</p>
+
+</footer>
+
+<script src="main.js"></script>
+
+</body>
+</html>
