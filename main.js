@@ -1,46 +1,93 @@
-// Переключение вкладок
+/* =========================================================
+   NEXUS STORE — main.js
+   Переключение вкладок каталога, показ доп. стран, FAQ-аккордеон
+   ========================================================= */
 
-function openTab(id){
+/**
+ * Переключает активную категорию каталога (Stars / Premium / Numbers / Gifts).
+ * Работает и при вызове из верхнего меню (openTab('stars')),
+ * и из кнопок каталога (openTab('stars', this)) — подсветка кнопки
+ * определяется по названию вкладки, а не по переданному элементу,
+ * поэтому оба источника клика всегда синхронизированы между собой.
+ */
+function openTab(tab) {
 
-const categories = document.querySelectorAll(".category");
+  // скрыть все категории, показать нужную
+  document.querySelectorAll('.category').forEach(function (section) {
+    section.classList.toggle('active', section.id === tab);
+  });
 
-categories.forEach(category=>{
-category.classList.remove("active");
-});
+  // подсветить нужную кнопку среди кнопок каталога (.category-nav)
+  document.querySelectorAll('.category-nav button').forEach(function (btn) {
+    var onclickAttr = btn.getAttribute('onclick') || '';
+    var isMatch = onclickAttr.indexOf("openTab('" + tab + "'") !== -1;
+    btn.classList.toggle('active', isMatch);
+  });
 
-document.getElementById(id).classList.add("active");
+  // подсветить нужную кнопку в верхнем меню (.nav)
+  document.querySelectorAll('.nav button').forEach(function (btn) {
+    var onclickAttr = btn.getAttribute('onclick') || '';
+    var isMatch = onclickAttr.indexOf("openTab('" + tab + "'") !== -1;
+    btn.classList.toggle('active', isMatch);
+  });
 
-window.scrollTo({
-top:document.querySelector(".shop").offsetTop-80,
-behavior:"smooth"
-});
-
+  // при смене вкладки сбрасываем "Показать ещё страны" обратно в исходное состояние
+  if (tab === 'numbers') {
+    var moreBtn = document.querySelector('#numbers .show-more-btn');
+    var hiddenCountries = document.querySelectorAll('#numbers .hidden-country');
+    if (moreBtn && hiddenCountries.length) {
+      hiddenCountries.forEach(function (el) {
+        el.style.display = 'none';
+      });
+      moreBtn.textContent = 'Показать ещё страны';
+    }
+  }
 }
 
+/**
+ * Показывает/скрывает дополнительные страны в разделе Numbers.
+ * Кнопка сама меняет подпись в зависимости от состояния.
+ */
+function toggleCountries(btn) {
 
+  var hiddenCountries = document.querySelectorAll('.hidden-country');
+  if (!hiddenCountries.length) return;
 
-// Показать все страны
+  var isHidden = hiddenCountries[0].style.display === 'none' || hiddenCountries[0].style.display === '';
 
-function showCountries(){
+  hiddenCountries.forEach(function (el) {
+    el.style.display = isHidden ? 'flex' : 'none';
+    el.style.flexDirection = 'column';
+  });
 
-const hidden = document.querySelectorAll(".hidden-country");
-
-hidden.forEach(country=>{
-country.style.display="block";
-});
-
-const button = document.querySelector(".show-btn");
-
-button.style.display="none";
-
+  btn.textContent = isHidden ? 'Скрыть страны' : 'Показать ещё страны';
 }
 
+/* =========================================================
+   FAQ — раскрывающиеся вопросы
+   ========================================================= */
 
+document.addEventListener('DOMContentLoaded', function () {
 
-// Открываем Stars при загрузке
+  document.querySelectorAll('.faq-question').forEach(function (question) {
+    question.addEventListener('click', function () {
 
-document.addEventListener("DOMContentLoaded",()=>{
+      var item = question.closest('.faq-item');
+      var answer = item.querySelector('.faq-answer');
+      var inner = item.querySelector('.faq-answer-inner');
+      var isOpen = item.classList.contains('active');
 
-openTab("stars");
+      if (isOpen) {
+        // закрываем: возвращаем max-height к 0
+        answer.style.maxHeight = '0px';
+        item.classList.remove('active');
+      } else {
+        // открываем: выставляем точную высоту содержимого
+        answer.style.maxHeight = inner.offsetHeight + 'px';
+        item.classList.add('active');
+      }
+
+    });
+  });
 
 });
